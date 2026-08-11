@@ -7,8 +7,14 @@
     <parent>
         <groupId>ru.pukpukov</groupId>
         <artifactId>puklapom</artifactId>
-        <version>1.4.8.7</version>
+        <version>1.4.8.8</version>
     </parent>
+    
+    <licenses>
+        <license>
+            <name>EPL-2.0 with (EPL-2.0 AND BSD-3) exceptions</name>
+        </license>
+    </licenses>
 
     <packaging>${jarLifecycleType}</packaging>
 
