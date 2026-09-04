@@ -43,10 +43,19 @@ public class HigherOrderIteration {
     public final int[] __current;
     
     public HigherOrderIteration(int[] bases, int[] caps) {
-        if (bases.length != caps.length) throw new IllegalStateException("Ambigous dimensions amount");
+        if (bases.length != caps.length) throw new IllegalStateException("Ambiguous dimensions amount");
         this.bases = bases.clone();
         this.caps = caps.clone();
-        this.__current = new int[bases.length]; System.arraycopy(this.bases, 0, this.__current, 0, this.__current.length);
+        this.__current = new int[bases.length]; reset(bases, this.__current);
+    }
+    
+    public HigherOrderIteration reset() {
+        reset(this.bases, this.__current);
+        return this;
+    }
+    
+    private static void reset(int[] bases, int[] __current) {
+        System.arraycopy(bases, 0, __current, 0, __current.length);
     }
     
     public boolean next() {
