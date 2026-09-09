@@ -71,4 +71,13 @@ public class HigherOrderIteration {
         return false; // if this statement is reached it means it did loop back to base
     }
     
+    /**
+     * Пропуск элементов в рамках одного измерения.
+     */
+    public void skip(int dimension, int count) {
+        assert (count >= 0 && (this.__current[dimension] + count <= this.caps[dimension])) :
+            "Wrong HigherOrderIteration skip: "+dimension+" "+count+" "+this.caps[dimension];
+        this.__current[dimension] += (count);
+    }
+    
 }
